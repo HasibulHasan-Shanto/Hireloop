@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Award, ChevronDown, LogOut, Menu, UserRound, X } from 'lucide-react';
+import { Award, ChevronDown, LayoutDashboard, LogOut, Menu, UserRound, X } from 'lucide-react';
 import logo from '../app/assets/logo.png';
 import { authClient, useSession } from '@/lib/auth-client';
 
@@ -16,7 +16,8 @@ const Header = () => {
     const [isOpen, setIsOpen] = useState(false);
     const { data: session } = useSession()
     const user = session?.user
-    console.log('right now logged in user here', user);
+    const role = user?.role.toLowerCase();
+    // console.log('right now logged in user here', user);
     const navLinks = [
         { name: 'Browse Jobs', href: '/jobs' },
         { name: 'Company', href: '/companies' },
@@ -108,27 +109,39 @@ const Header = () => {
                                         <div className="absolute right-0 top-full z-50 mt-3 w-60 rounded-xl border border-white/10 bg-[#1A1A1A] p-2 shadow-2xl shadow-black/40">
 
                                             {/* Profile */}
-                                            <Link
-                                                href="/dashboard"
-                                                onClick={() => setShow(false)}
-                                                className="flex items-center gap-3 rounded-lg px-3 py-3 transition hover:bg-white/5"
-                                            >
-                                                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-500/15 text-indigo-400">
-                                                    <UserRound size={20} />
+
+                                            <div className="space-y-2">
+                                                {/* User Profile */}
+                                                <div
+                                                    onClick={() => setShow(false)}
+                                                    className="flex items-center gap-3 rounded-lg px-3 py-3 transition hover:bg-white/5"
+                                                >
+                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-500/15 text-indigo-400">
+                                                        <UserRound size={20} />
+                                                    </div>
+
+                                                    <div className="min-w-0">
+                                                        <p className="truncate text-sm font-semibold text-white">
+                                                            {user.name}
+                                                        </p>
+
+                                                        <p className="text-xs capitalize text-gray-400">
+                                                            {user.role}
+                                                        </p>
+                                                    </div>
                                                 </div>
 
-                                                <div>
-                                                    <p className="text-sm font-semibold text-white">
-                                                        {
-                                                            user.name
-                                                        }
-                                                    </p>
+                                                {/* Dashboard Link */}
+                                                <Link
+                                                    href={`/dashboard/${role}`}
+                                                    onClick={() => setShow(false)}
+                                                    className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-gray-300 transition hover:bg-white/5 hover:text-white"
+                                                >
+                                                    <LayoutDashboard size={19} />
+                                                    Dashboard
+                                                </Link>
+                                            </div>
 
-                                                    <p className="text-xs text-gray-400">
-                                                        {user.role}
-                                                    </p>
-                                                </div>
-                                            </Link>
 
                                             <div className="my-2 border-t border-white/10" />
 
