@@ -161,8 +161,6 @@ export default function PostJobPage() {
                                 </div>
                             </div>
 
-
-                            {/* Category */}
                             {/* Category */}
                             <div className="space-y-2">
                                 <Label htmlFor="category" className={labelStyle}>
@@ -179,12 +177,16 @@ export default function PostJobPage() {
                                             Select Category
                                         </div>
 
-                                        <SelectItem value="frontend-developer">Frontend Developer</SelectItem>
-                                        <SelectItem value="backend-developer">Backend Developer</SelectItem>
-                                        <SelectItem value="full-stack-developer">Full Stack Developer</SelectItem>
-                                        <SelectItem value="ui-ux-designer">UI/UX Designer</SelectItem>
-                                        <SelectItem value="digital-marketer">Digital Marketer</SelectItem>
-                                        <SelectItem value="graphic-designer">Graphic Designer</SelectItem>
+                                        <SelectItem value="Frontend-Developer">Frontend Developer</SelectItem>
+                                        <SelectItem value="Backend-Developer">Backend Developer</SelectItem>
+                                        <SelectItem value="Full-Stack-Developer">Full Stack Developer</SelectItem>
+                                        <SelectItem value="Ui-Ux-Designer">UI/UX Designer</SelectItem>
+                                        <SelectItem value="Digital-Marketer">Digital Marketer</SelectItem>
+                                        <SelectItem value="Graphic-Designer">Graphic Designer</SelectItem>
+                                        <SelectItem value="Human-Resource">Human Resource</SelectItem>
+                                        <SelectItem value="Admin">Admin</SelectItem>
+                                        <SelectItem value="Customer-Care-Department">Customer Care Executive</SelectItem>
+                                        <SelectItem value="Front-Desk-Executive">Front Desk Executive</SelectItem>
                                     </SelectContent>
                                 </Select>
                             </div>
@@ -280,7 +282,7 @@ export default function PostJobPage() {
 
 
                         {/* Location & Deadline */}
-                        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
 
                             {/* Location */}
                             <div className="space-y-2">
@@ -312,7 +314,28 @@ export default function PostJobPage() {
 
                             </div>
 
+                            {/* Job Status */}
+                            <div className="space-y-2">
+                                <Label htmlFor="category" className={labelStyle}>
+                                    Job Status <span className="text-indigo-400">*</span>
+                                </Label>
 
+                                <Select name="category" required>
+                                    <SelectTrigger className={`${inputStyle} w-full p-[20.8px]`}>
+                                        <SelectValue placeholder="Select Job Status" />
+                                    </SelectTrigger>
+
+                                    <SelectContent className="border border-[#29292d] bg-[#202023] text-white">
+                                        <div className="px-2 py-1.5 text-xs text-gray-400">
+                                            Select Job Status
+                                        </div>
+
+                                        <SelectItem value="active">Active</SelectItem>
+                                        <SelectItem value="pending">Pending</SelectItem>
+                                        <SelectItem value="closed">Closed</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
                             {/* Deadline */}
                             <div className="space-y-2">
 

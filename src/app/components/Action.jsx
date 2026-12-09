@@ -1,7 +1,5 @@
 
-"use client";
-
-import { useState } from "react";
+'use client'
 
 import {
     DropdownMenu,
@@ -9,7 +7,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-
+import { MoreHorizontal, Pencil, Trash2, Trash2Icon } from 'lucide-react';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -21,20 +19,15 @@ import {
     AlertDialogMedia,
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-
-import {
-    MoreHorizontal,
-    Pencil,
-    Trash2,
-    Trash2Icon,
-} from "lucide-react";
+import { useState } from "react";
 import { deleteJob } from "@/lib/actions/jobs";
-import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
-
-const DeleteJob = ({ job }) => {
+import { toast } from "react-toastify";
+import UpdateJob from "./UpdateJob";
+const Action = ({ job }) => {
     const router = useRouter()
     const [openDelete, setOpenDelete] = useState(false);
+    const [openEdit, setOpenEdit] = useState(false);
     const handleDelete = async (_id) => {
         const result = await deleteJob(_id)
         console.log('delete done', result);
@@ -54,10 +47,8 @@ const DeleteJob = ({ job }) => {
         }
 
     }
-
     return (
         <>
-            {/* Dropdown Menu */}
             <DropdownMenu>
 
                 <DropdownMenuTrigger className="inline-flex size-9 items-center justify-center rounded-lg text-gray-400 outline-none transition-colors hover:bg-[#303036] hover:text-white">
@@ -69,7 +60,10 @@ const DeleteJob = ({ job }) => {
                     className="w-44 border-[#29292d] bg-[#202023] p-1.5 text-white shadow-xl"
                 >
 
-                    <DropdownMenuItem className="cursor-pointer gap-2 text-gray-300 focus:bg-indigo-500/10 focus:text-indigo-400">
+                    <DropdownMenuItem
+                        onClick={() => setOpenEdit(true)}
+                        className="cursor-pointer text-gray-300 focus:bg-indigo-500/10 focus:text-indigo-400"
+                    >
                         <Pencil size={15} />
                         Edit Job
                     </DropdownMenuItem>
@@ -85,9 +79,11 @@ const DeleteJob = ({ job }) => {
                 </DropdownMenuContent>
 
             </DropdownMenu>
-
-
-            {/* Delete Confirmation Dialog */}
+            <UpdateJob
+                job={job}
+                open={openEdit}
+                onOpenChange={setOpenEdit}
+            />
             <AlertDialog
                 open={openDelete}
                 onOpenChange={setOpenDelete}
@@ -159,9 +155,8 @@ const DeleteJob = ({ job }) => {
 
 
             </AlertDialog>
-
         </>
     );
 };
 
-export default DeleteJob;
+export default Action;
