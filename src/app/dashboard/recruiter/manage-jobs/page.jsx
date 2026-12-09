@@ -235,7 +235,14 @@ const ManageJobsPage = async () => {
 
                                 {/* Job Type */}
                                 <TableCell className="px-5 py-4">
-                                    <span className="whitespace-nowrap rounded-md border border-[#333338] bg-[#202023] px-2.5 py-1 text-xs font-medium text-gray-300">
+                                    <span className={`whitespace-nowrap rounded-md border px-2.5 py-1 text-xs font-medium ${job.jobType === "Full-time"
+                                            ? "border-indigo-500/20 bg-indigo-500/10 text-indigo-400"
+                                            : job.jobType === "Part-time"
+                                                ? "border-sky-500/20 bg-sky-500/10 text-sky-400"
+                                                : job.jobType === "Contract"
+                                                    ? "border-violet-500/20 bg-violet-500/10 text-violet-400"
+                                                    : "border-[#333338] bg-[#202023] text-gray-300"
+                                        }`}>
                                         {job.jobType}
                                     </span>
                                 </TableCell>
@@ -273,9 +280,9 @@ const ManageJobsPage = async () => {
                                 <TableCell className="px-5 py-4">
                                     <Badge
                                         className={
-                                            job.status === "active"
+                                            job.status === "Active"
                                                 ? "border border-green-500/20 bg-green-500/10 px-2.5 py-1 text-green-400 hover:bg-green-500/10"
-                                                : job.status === "pending"
+                                                : job.status === "Pending"
                                                     ? "border border-yellow-500/20 bg-yellow-500/10 px-2.5 py-1 text-yellow-400 hover:bg-yellow-500/10"
                                                     : "border border-red-500/20 bg-red-500/10 px-2.5 py-1 text-red-400 hover:bg-red-500/10"
                                         }

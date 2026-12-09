@@ -205,10 +205,10 @@ export default function PostJobPage() {
                             <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
 
                                 {[
-                                    { label: "Full-time", value: "full-time" },
-                                    { label: "Part-time", value: "part-time" },
-                                    { label: "Contract", value: "contract" },
-                                    { label: "Internship", value: "internship" },
+                                    { label: "Full-time", value: "Full-time" },
+                                    { label: "Part-time", value: "Part-time" },
+                                    { label: "Contract", value: "Contract" },
+                                    { label: "Internship", value: "Internship" },
                                 ].map((type) => (
 
                                     <label key={type.value} className="cursor-pointer">
@@ -330,9 +330,9 @@ export default function PostJobPage() {
                                             Select Job Status
                                         </div>
 
-                                        <SelectItem value="active">Active</SelectItem>
-                                        <SelectItem value="pending">Pending</SelectItem>
-                                        <SelectItem value="closed">Closed</SelectItem>
+                                        <SelectItem value="Active">Active</SelectItem>
+                                        <SelectItem value="Pending">Pending</SelectItem>
+                                        <SelectItem value="Closed">Closed</SelectItem>
                                     </SelectContent>
                                 </Select>
                             </div>
@@ -464,7 +464,7 @@ export default function PostJobPage() {
                                         </SelectItem>
 
                                         <SelectItem
-                                            value="per-month"
+                                            value="Per-Month"
                                             className="text-gray-300 focus:bg-indigo-600/20 focus:text-white"
                                         >
                                             Per Month

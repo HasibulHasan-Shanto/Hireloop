@@ -20,6 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { updateJob } from '@/lib/actions/jobs';
 import { useRouter } from 'next/navigation';
+import { toast } from 'react-toastify';
 
 
 const UpdateJob = ({ job, open, onOpenChange }) => {
@@ -31,8 +32,19 @@ const UpdateJob = ({ job, open, onOpenChange }) => {
         const update = await updateJob(userData, _id)
         console.log('update done', update);
         if (update.matchedCount > 0){
-            onOpenChange(false); // Dialog close করবে
+            onOpenChange(false);
             router.refresh(); 
+            toast.success(
+                <div className="flex flex-col gap-1">
+                    <h3 className="text-[15px] font-bold">
+                        Job Updated Successfully!
+                    </h3>
+
+                    <p className="text-[12px] text-gray-300">
+                        Your job listing has been updated successfully on HireLoop.
+                    </p>
+                </div>
+            );
         }
     }
     return (
