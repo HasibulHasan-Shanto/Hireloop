@@ -11,6 +11,17 @@ export const createJob = async (data) => {
     return res.json()
 }
 
+export const updateJob = async (data, _id) => {
+    const res = await fetch(`${BASE_URL}/jobs/${_id}`, {
+        method: 'PATCH',
+        headers: {
+            'content-type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    })
+    return res.json()
+}
+
 export const deleteJob = async (_id) => {
     const res = await fetch(`${BASE_URL}/jobs/${_id}`, {
         method: 'DELETE'

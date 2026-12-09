@@ -97,7 +97,7 @@ import Action from '@/app/components/Action';
 const ManageJobsPage = async () => {
 
     const allJobs = await getJobs()
-    console.log('all jobs here', allJobs);
+    // console.log('all jobs here', allJobs);
     return (
 
         <section className="space-y-6 p-5">

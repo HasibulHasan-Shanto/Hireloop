@@ -1,4 +1,5 @@
-import React from 'react';
+'use client'
+import React, { useState } from 'react';
 
 import { Button } from "@/components/ui/button"
 import {
@@ -17,19 +18,33 @@ import { Label } from "@/components/ui/label"
 import { Pencil } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { updateJob } from '@/lib/actions/jobs';
+import { useRouter } from 'next/navigation';
 
 
 const UpdateJob = ({ job, open, onOpenChange }) => {
+    const router = useRouter()
+    const handleUpdate = async (e,_id) => {
+        e.preventDefault()
+        const formData = new FormData(e.currentTarget)
+        const userData = Object.fromEntries(formData.entries())
+        const update = await updateJob(userData, _id)
+        console.log('update done', update);
+        if (update.matchedCount > 0){
+            onOpenChange(false); // Dialog close করবে
+            router.refresh(); 
+        }
+    }
     return (
 
-        <Dialog open = { open } onOpenChange = { onOpenChange }>
+        <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-w-2xl gap-0 overflow-hidden border border-[#303036] bg-[#111113] p-0 text-white">
 
-                <form>
+                <form onSubmit={(e) => handleUpdate(e, job._id)}>
                     <DialogHeader className="space-y-2 border-b border-[#29292d] px-6 py-5">
-                        <div className="flex size-11 items-center justify-center rounded-xl border border-indigo-500/20 bg-indigo-500/10">
+                        {/* <div className="flex size-11 items-center justify-center rounded-xl border border-indigo-500/20 bg-indigo-500/10">
                             <Pencil className="size-5 text-indigo-400" />
-                        </div>
+                        </div> */}
 
                         <DialogTitle className="text-xl font-bold text-white">
                             Update Job
@@ -46,17 +61,23 @@ const UpdateJob = ({ job, open, onOpenChange }) => {
 
                             <div className="space-y-2">
                                 <Label className="text-gray-300">Job Title</Label>
-                                <Input name="jobTitle" placeholder="e.g. Backend Developer" className="h-11 border-[#303036] bg-[#202023] text-white" />
+                                <Input
+                                    defaultValue={job.jobTitle}
+                                    name="jobTitle" placeholder="e.g. Backend Developer" className="h-11 border-[#303036] bg-[#202023] text-white" />
                             </div>
 
                             <div className="space-y-2">
                                 <Label className="text-gray-300">Company Name</Label>
-                                <Input name="company" placeholder="Company name" className="h-11 border-[#303036] bg-[#202023] text-white" />
+                                <Input
+                                    defaultValue={job.company}
+                                    name="company" placeholder="Company name" className="h-11 border-[#303036] bg-[#202023] text-white" />
                             </div>
 
                             <div className="space-y-2">
                                 <Label className="text-gray-300">Job Category</Label>
-                                <Select name="category">
+                                <Select
+                                    defaultValue={job.category}
+                                    name="category">
                                     <SelectTrigger className="h-11 border-[#303036] bg-[#202023] text-white">
                                         <SelectValue placeholder="Select category" />
                                     </SelectTrigger>
@@ -77,7 +98,9 @@ const UpdateJob = ({ job, open, onOpenChange }) => {
 
                             <div className="space-y-2">
                                 <Label className="text-gray-300">Job Type</Label>
-                                <Select name="jobType">
+                                <Select
+                                    defaultValue={job.jobType}
+                                    name="jobType">
                                     <SelectTrigger className="h-11 border-[#303036] bg-[#202023] text-white">
                                         <SelectValue placeholder="Select job type" />
                                     </SelectTrigger>
@@ -91,27 +114,37 @@ const UpdateJob = ({ job, open, onOpenChange }) => {
 
                             <div className="space-y-2">
                                 <Label className="text-gray-300">Location</Label>
-                                <Input name="location" placeholder="e.g. Remote / Dhaka" className="h-11 border-[#303036] bg-[#202023] text-white" />
+                                <Input
+                                    defaultValue={job.location}
+                                    name="location" placeholder="e.g. Remote / Dhaka" className="h-11 border-[#303036] bg-[#202023] text-white" />
                             </div>
 
                             <div className="space-y-2">
                                 <Label className="text-gray-300">Application Deadline</Label>
-                                <Input type="date" name="deadline" className="h-11 border-[#303036] bg-[#202023] text-white" />
+                                <Input
+                                    defaultValue={job.deadline}
+                                    type="date" name="deadline" className="h-11 border-[#303036] bg-[#202023] text-white" />
                             </div>
 
                             <div className="space-y-2">
                                 <Label className="text-gray-300">Minimum Salary</Label>
-                                <Input type="number" name="minSalary" placeholder="35000" className="h-11 border-[#303036] bg-[#202023] text-white" />
+                                <Input
+                                    defaultValue={job.minSalary}
+                                    type="number" name="minSalary" placeholder="35000" className="h-11 border-[#303036] bg-[#202023] text-white" />
                             </div>
 
                             <div className="space-y-2">
                                 <Label className="text-gray-300">Maximum Salary</Label>
-                                <Input type="number" name="maxSalary" placeholder="60000" className="h-11 border-[#303036] bg-[#202023] text-white" />
+                                <Input
+                                    defaultValue={job.maxSalary}
+                                    type="number" name="maxSalary" placeholder="60000" className="h-11 border-[#303036] bg-[#202023] text-white" />
                             </div>
 
                             <div className="space-y-2">
                                 <Label className="text-gray-300">Salary Frequency</Label>
-                                <Select name="frequency">
+                                <Select
+                                    defaultValue={job.frequency}
+                                    name="frequency">
                                     <SelectTrigger className="h-11 border-[#303036] bg-[#202023] text-white">
                                         <SelectValue placeholder="Select frequency" />
                                     </SelectTrigger>
@@ -125,7 +158,9 @@ const UpdateJob = ({ job, open, onOpenChange }) => {
 
                             <div className="space-y-2">
                                 <Label className="text-gray-300">Job Status</Label>
-                                <Select name="status">
+                                <Select
+                                    defaultValue={job.status}
+                                    name="status">
                                     <SelectTrigger className="h-11 border-[#303036] bg-[#202023] text-white">
                                         <SelectValue placeholder="Select status" />
                                     </SelectTrigger>
@@ -142,6 +177,7 @@ const UpdateJob = ({ job, open, onOpenChange }) => {
                         <div className="space-y-2">
                             <Label className="text-gray-300">Responsibilities</Label>
                             <Textarea
+                                defaultValue={job.responsibilities}
                                 name="responsibilities"
                                 placeholder="Describe the job responsibilities..."
                                 className="min-h-28 resize-y border-[#303036] bg-[#202023] text-white"
@@ -151,6 +187,7 @@ const UpdateJob = ({ job, open, onOpenChange }) => {
                         <div className="space-y-2">
                             <Label className="text-gray-300">Requirements</Label>
                             <Textarea
+                                defaultValue={job.requirements}
                                 name="requirements"
                                 placeholder="Describe the job requirements..."
                                 className="min-h-28 resize-y border-[#303036] bg-[#202023] text-white"
