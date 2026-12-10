@@ -177,9 +177,9 @@ const UpdateJob = ({ job, open, onOpenChange }) => {
                                         <SelectValue placeholder="Select status" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="active">Active</SelectItem>
-                                        <SelectItem value="pending">Pending</SelectItem>
-                                        <SelectItem value="close">Closed</SelectItem>
+                                        <SelectItem value="Active">Active</SelectItem>
+                                        <SelectItem value="Pending">Pending</SelectItem>
+                                        <SelectItem value="Close">Closed</SelectItem>
                                     </SelectContent>
                                 </Select>
                             </div>

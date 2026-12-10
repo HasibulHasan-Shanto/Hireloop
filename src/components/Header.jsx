@@ -19,7 +19,7 @@ const Header = () => {
     const role = user?.role.toLowerCase();
     // console.log('right now logged in user here', user);
     const navLinks = [
-        { name: 'Browse Jobs', href: '/jobs' },
+        { name: 'Browse Jobs', href: '/browse-jobs' },
         { name: 'Company', href: '/companies' },
         { name: 'Pricing', href: '/pricing' },
     ];
