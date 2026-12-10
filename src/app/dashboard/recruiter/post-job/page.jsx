@@ -134,7 +134,7 @@ export default function PostJobPage() {
 
 
                         {/* Company Name & Category */}
-                        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
 
                             {/* Company */}
                             <div className="space-y-2">
@@ -187,6 +187,31 @@ export default function PostJobPage() {
                                         <SelectItem value="Admin">Admin</SelectItem>
                                         <SelectItem value="Customer-Care-Department">Customer Care Executive</SelectItem>
                                         <SelectItem value="Front-Desk-Executive">Front Desk Executive</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                            {/* Experience */}
+                            <div className="space-y-2">
+                                <Label htmlFor="category" className={labelStyle}>
+                                    Job Experience <span className="text-indigo-400">*</span>
+                                </Label>
+
+                                <Select name="experience" required>
+                                    <SelectTrigger className={`${inputStyle} w-full p-[20.8px]`}>
+                                        <SelectValue placeholder="Select Experience" />
+                                    </SelectTrigger>
+
+                                    <SelectContent className="border border-[#29292d] bg-[#202023] text-white">
+                                        <div className="px-2 py-1.5 text-xs text-gray-400">
+                                            Select Experience
+                                        </div>
+
+                                        <SelectItem value="Fresher">Fresher</SelectItem>
+                                        <SelectItem value="Entry-Level">Entry Level</SelectItem>
+                                        <SelectItem value="Junior">Junior</SelectItem>
+                                        <SelectItem value="Mid-Level">Mid Level</SelectItem>
+                                        <SelectItem value="Senior">Senior</SelectItem>
+                                        <SelectItem value="Expert">Expert</SelectItem>
                                     </SelectContent>
                                 </Select>
                             </div>
@@ -536,6 +561,22 @@ export default function PostJobPage() {
                             />
 
                         </div>
+                        {/* Job Description */}
+                        <div className="space-y-2">
+
+                            <Label htmlFor="description" className={labelStyle}>
+                                Job Description <span className="text-indigo-400">*</span>
+                            </Label>
+
+                            <Textarea
+                                id="description"
+                                name="description"
+                                required
+                                placeholder={"Job Description"}
+                                className="min-h-32 resize-y border-[#29292d] bg-[#202023] text-sm leading-6 text-white placeholder:text-gray-500 focus-visible:ring-1 focus-visible:ring-indigo-500"
+                            />
+
+                        </div>
 
                     </section>
 
@@ -560,3 +601,9 @@ export default function PostJobPage() {
         </div>
     );
 }
+
+
+
+
+
+

@@ -7,6 +7,7 @@ export default function Home() {
   return (
     <>
     <div className="relative">
+      <Header></Header>
         <Banner></Banner>
         <Footer></Footer>
     </div>

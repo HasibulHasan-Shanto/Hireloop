@@ -1,8 +1,15 @@
+'use client'
 import React from 'react';
 import { Banknote, Bookmark, BriefcaseBusiness, Clock3 } from 'lucide-react';
-const JobCard = ({job}) => {
+import { useRouter } from 'next/navigation';
+const JobCard = ({ job }) => {
+    const router = useRouter()
+    const handleDetails = (_id) => {
+        router.push(`/browse-jobs/${_id}`)
+    }
     return (
         <div
+            onClick={() => handleDetails(job._id)}
             className="rounded-xl border border-[#29292d] bg-[#141416] p-5 transition-all duration-300 hover:border-indigo-500/30 hover:bg-[#17171b]"
         >
 

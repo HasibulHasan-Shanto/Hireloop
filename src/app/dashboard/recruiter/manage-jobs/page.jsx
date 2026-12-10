@@ -280,9 +280,9 @@ const ManageJobsPage = async () => {
                                 <TableCell className="px-5 py-4">
                                     <Badge
                                         className={
-                                            job.status === "Active"
+                                            job.status === "active"
                                                 ? "border border-green-500/20 bg-green-500/10 px-2.5 py-1 text-green-400 hover:bg-green-500/10"
-                                                : job.status === "Pending"
+                                                : job.status === "pending"
                                                     ? "border border-yellow-500/20 bg-yellow-500/10 px-2.5 py-1 text-yellow-400 hover:bg-yellow-500/10"
                                                     : "border border-red-500/20 bg-red-500/10 px-2.5 py-1 text-red-400 hover:bg-red-500/10"
                                         }
